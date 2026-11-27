@@ -1,0 +1,33 @@
+# LSP STUFF
+[language-server.kotlin-language-server]
+environment = { JAVA_HOME = "/home/juniper/.sdkman/candidates/java/21.0.13.1+2-tem" }
+
+# EVERYTHING KOTLIN
+[[language]]
+name = "kotlin"
+language-servers = [ "kotlin-language-server" ]
+
+# DEBUGGER DEBUGGER DEBUGGER
+[language.debugger]
+name = "kotlin-debug-adapter"
+transport = "stdio"
+command = "kotlin-debug-adapter"
+
+[[language.debugger.templates]]
+name = "launch"
+request = "launch"
+completion = [
+  { name = "mainClass", default = "MainKt" },
+  { name = "projectRoot", completion = "filename", default = "." },
+]
+args = { mainClass = "{0}", projectRoot = "{1}" }
+
+[[language.debugger.templates]]
+name = "attach"
+request = "attach"
+completion = [
+  { name = "hostName", default = "localhost" },
+  { name = "port", default = "5005" },
+  { name = "projectRoot", completion = "filename", default = "." },
+]
+args = { hostName = "{0}", port = "{1}", projectRoot = "{2}", timeout = "30000" }
