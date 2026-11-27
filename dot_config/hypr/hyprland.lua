@@ -27,6 +27,12 @@ hl.monitor({
     position = "auto",
     scale    = "1.25",
 })
+hl.monitor({
+    output   = "desc:Dell Inc. DELL S2725DSM CB0SBF4",
+    mode     = "2560x1440@143.97Hz",
+    position = "auto",
+    scale    = "1",
+})
 
 
 ---------------------
