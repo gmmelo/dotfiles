@@ -19,11 +19,13 @@
         "cpu",
         "memory",
         "temperature",
-        "backlight",
         "keyboard-state",
         "sway/language",
+        {{- if .is_laptop }}
+        "backlight",
         "battery",
         "battery#bat2",
+        {{ end }}
         "clock",
         "tray",
         "custom/power"

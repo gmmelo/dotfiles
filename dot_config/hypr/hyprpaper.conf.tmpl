@@ -1,0 +1,18 @@
+splash = false
+
+{{ if eq .chezmoi.hostname "augustus" }}
+wallpaper {
+	monitor =
+	path = /home/juniper/Pictures/Wallpapers/gruv-abstract-maze.png
+}
+{{ else if eq .chezmoi.hostname "hazel" }}
+wallpaper {
+	monitor =
+	path = /home/juniper/Pictures/arch-gruvbox.png
+}
+{{ else }}
+wallpaper {
+	monitor =
+	path = /home/juniper/.config/hypr/wallpapers/deafult.png
+}
+{{end}}
