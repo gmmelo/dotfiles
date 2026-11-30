@@ -43,6 +43,7 @@ hl.monitor({
 local terminal    = "ghostty"
 local fileManager = "dolphin"
 local menu        = "rofi -show drun"
+local screenshot  = "flameshot gui"
 
 
 -------------------
@@ -207,6 +208,13 @@ hl.window_rule({
     center = true
 })
 
+hl.window_rule({
+    name = "FlameShot",
+    match = { class = "flameshot" },
+    float = true,
+    center = true
+})
+
 hl.on("window.title", function (w)
     if not w or not w.title then
         return
@@ -346,10 +354,6 @@ for i = 1, 10 do
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
 
--- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
-
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
@@ -371,6 +375,10 @@ hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = tr
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+
+-- Print screen!
+hl.bind("Print", hl.dsp.exec_cmd(screenshot))
+hl.bind(mainMod .. " + Shift + S", hl.dsp.exec_cmd(screenshot))
 
 
 --------------------------------
