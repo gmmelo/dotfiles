@@ -18,6 +18,9 @@ export PATH="/home/juniper/.local/bin:$PATH"
 
 alias gradlew="./gradlew"
 
+# WASM
+source /etc/profile.d/emscripten.sh
+
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
